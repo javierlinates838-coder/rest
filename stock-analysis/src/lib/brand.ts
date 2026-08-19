@@ -16,6 +16,7 @@ export const BRAND = {
 /** User-facing nav labels (routes unchanged) */
 export const NAV = [
   { href: "/", label: "Pulse Hub", match: (p: string) => p === "/" },
+  { href: "/news", label: "Signal Wire", match: (p: string) => p.startsWith("/news") },
   { href: "/screener", label: "Alpha Forge", match: (p: string) => p.startsWith("/screener") },
   { href: "/compare", label: "Twin Lens", match: (p: string) => p.startsWith("/compare") },
   { href: "/watchlist", label: "Pulse Watch", match: (p: string) => p.startsWith("/watchlist") },
@@ -23,9 +24,9 @@ export const NAV = [
 
 export const MOBILE_NAV = [
   { href: "/", label: "Hub", match: (p: string) => p === "/" },
+  { href: "/news", label: "Wire", match: (p: string) => p.startsWith("/news") },
   { href: "/watchlist", label: "Watch", match: (p: string) => p.startsWith("/watchlist") },
   { href: "/screener", label: "Forge", match: (p: string) => p.startsWith("/screener") },
-  { href: "/?search=1", label: "Scan", match: () => false },
 ] as const;
 
 /** Product terms — short labels, no hype */

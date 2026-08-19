@@ -11,7 +11,7 @@ interface EdgeIndexPanelProps {
 
 export function EdgeIndexPanel({ edge, symbol }: EdgeIndexPanelProps) {
   const bars = [
-    { label: "Conviction", value: edge.conviction, color: "bg-teal-500" },
+    { label: "Conviction", value: edge.conviction, color: "bg-pink-500" },
     { label: "Data integrity", value: edge.dataIntegrity, color: "bg-sky-500" },
     { label: "Risk asymmetry", value: edge.riskAsymmetry, color: "bg-amber-500" },
   ];

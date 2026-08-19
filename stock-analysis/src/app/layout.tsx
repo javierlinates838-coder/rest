@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: BRAND.metaTitle,
     description: BRAND.metaDescription,
   },
-  themeColor: "#030508",
+  themeColor: "#080508",
   robots: { index: true, follow: true },
 };
 

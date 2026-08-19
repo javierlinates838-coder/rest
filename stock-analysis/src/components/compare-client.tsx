@@ -163,7 +163,7 @@ export function CompareClient() {
           value={newSymbol}
           onChange={(e) => setNewSymbol(e.target.value)}
           placeholder={`Add up to ${MAX_COMPARE_SYMBOLS} symbols…`}
-          className="flex-1 min-w-[140px] px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500"
+          className="flex-1 min-w-[140px] px-4 py-2.5 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:border-pink-500"
         />
         <button
           type="submit"
@@ -175,7 +175,7 @@ export function CompareClient() {
       </form>
 
       {bestEdge && bestEdge.confidence >= 40 && (
-        <div className="glass-card rounded-xl px-4 py-3 mb-6 border border-teal-500/25 bg-teal-500/5 text-sm text-teal-100/90">
+        <div className="glass-card rounded-xl px-4 py-3 mb-6 border border-pink-500/25 bg-pink-500/5 text-sm text-teal-100/90">
           Strongest read in this set:{" "}
           <button
             type="button"
@@ -191,7 +191,7 @@ export function CompareClient() {
       {symbols.length === 0 ? (
         <div className="glass-card rounded-2xl p-10 text-center text-zinc-500 text-sm space-y-4">
           <p>Add symbols from a stock page (compare button) or type tickers above.</p>
-          <Link href="/screener" className="text-teal-400 hover:text-teal-300 text-[13px] font-medium">
+          <Link href="/screener" className="text-pink-400 hover:text-pink-300 text-[13px] font-medium">
             Open Alpha Forge for fresh long/short setups →
           </Link>
         </div>

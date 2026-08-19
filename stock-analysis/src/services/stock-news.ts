@@ -1,6 +1,6 @@
 import { classifyNewsSentiment } from "@/lib/news-sentiment";
 import { finnhubFetchNews, analyzeSentimentFromNews, type FinnhubNews } from "@/services/finnhub-api";
-import { newsApiFetchForSymbol, type NewsApiArticle } from "@/services/newsapi";
+import { newsApiFetchForSymbol, newsApiFetchBusinessHeadlines, type NewsApiArticle } from "@/services/newsapi";
 
 export interface StockNewsItem {
   id: string;
@@ -92,6 +92,38 @@ function generateFallback(symbol: string): StockNewsItem[] {
   }));
 }
 
+/** Business headlines when no ticker is selected */
+export async function fetchMarketNews(): Promise<{
+  news: StockNewsItem[];
+  sources: StockNewsSource[];
+  source: string;
+  sentimentBreakdown: ReturnType<typeof sentimentBreakdownFromItems> | null;
+}> {
+  const articles = await newsApiFetchBusinessHeadlines();
+
+  if (articles.length > 0) {
+    const news = articles.map(newsApiToItem);
+    return {
+      news,
+      sources: ["newsapi"],
+      source: "newsapi-market",
+      sentimentBreakdown: sentimentBreakdownFromItems(news),
+    };
+  }
+
+  const fallback = generateFallback("MARKET").map((item) => ({
+    ...item,
+    title: item.title.replace("MARKET —", "Markets —"),
+  }));
+
+  return {
+    news: fallback,
+    sources: ["generated"],
+    source: "generated",
+    sentimentBreakdown: null,
+  };
+}
+
 /** Stack Finnhub + NewsAPI.org in parallel; generated only when both are empty */
 export async function fetchStockNews(
   symbol: string,
@@ -153,6 +185,7 @@ export function sentimentBreakdownFromItems(
 }
 
 export function newsProviderLabel(source: string, sources?: StockNewsSource[]): string {
+  if (source === "newsapi-market") return "NewsAPI.org · Business Headlines";
   const list = sources?.length ? sources : source.split("+") as StockNewsSource[];
   const labels = list
     .map((s) => {

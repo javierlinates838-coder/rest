@@ -255,7 +255,7 @@ export default function DashboardPage() {
             <button
               key={symbol}
               onClick={() => router.push(`/stock/${symbol}`)}
-              className="chip-press px-4 py-1.5 text-[12px] font-medium bg-slate-900/50 border border-slate-700/50 rounded-full text-slate-400 hover:text-teal-100 hover:border-teal-500/40 hover:bg-teal-500/10"
+              className="chip-press px-4 py-1.5 text-[12px] font-medium bg-slate-900/50 border border-slate-700/50 rounded-full text-slate-400 hover:text-teal-100 hover:border-pink-500/40 hover:bg-pink-500/10"
             >
               {symbol}
             </button>
@@ -410,7 +410,7 @@ export default function DashboardPage() {
                         <td className="text-right px-5 py-3.5 text-[13px] text-zinc-500 hidden sm:table-cell">{stock.volume ? `${(stock.volume / 1e6).toFixed(1)}M` : "—"}</td>
                         <td className="text-right px-5 py-3.5 text-[13px] text-zinc-500 hidden md:table-cell">{stock.marketCap ? formatLargeNumber(stock.marketCap) : "—"}</td>
                         <td className="text-center px-5 py-3.5">
-                          <span className="px-3 py-1 text-[11px] font-semibold bg-teal-500/10 text-teal-400 rounded-full border border-teal-500/20 font-mono">
+                          <span className="px-3 py-1 text-[11px] font-semibold bg-pink-500/10 text-pink-400 rounded-full border border-pink-500/20 font-mono">
                             {TERMS.pulseScan}
                           </span>
                         </td>

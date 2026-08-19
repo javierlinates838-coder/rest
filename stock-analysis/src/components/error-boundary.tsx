@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.reset}
-            className="px-5 py-2 bg-teal-600 hover:bg-teal-500 rounded-lg text-white text-sm"
+            className="px-5 py-2 bg-pink-600 hover:bg-pink-500 rounded-lg text-white text-sm"
           >
             Try again
           </button>

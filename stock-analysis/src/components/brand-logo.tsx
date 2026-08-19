@@ -12,23 +12,23 @@ export function BrandLogo({ size = 36, className = "" }: { size?: number; classN
     >
       <defs>
         <linearGradient id={id} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#5eead4" />
-          <stop offset="50%" stopColor="#2dd4bf" />
+          <stop offset="0%" stopColor="#f9a8d4" />
+          <stop offset="50%" stopColor="#ec4899" />
           <stop offset="100%" stopColor="#fbbf24" />
         </linearGradient>
       </defs>
       <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#pulse-grad)" opacity="0.95" />
-      <circle cx="20" cy="20" r="11" fill="none" stroke="#042f2e" strokeWidth="2" opacity="0.35" />
-      <circle cx="20" cy="20" r="7" fill="none" stroke="#042f2e" strokeWidth="1.5" opacity="0.5" />
+      <circle cx="20" cy="20" r="11" fill="none" stroke="#3d0a24" strokeWidth="2" opacity="0.35" />
+      <circle cx="20" cy="20" r="7" fill="none" stroke="#3d0a24" strokeWidth="1.5" opacity="0.5" />
       <path
         d="M10 24 L14 18 L18 22 L22 14 L26 17 L30 11"
         fill="none"
-        stroke="#042f2e"
+        stroke="#3d0a24"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="30" cy="11" r="2" fill="#042f2e" />
+      <circle cx="30" cy="11" r="2" fill="#3d0a24" />
     </svg>
   );
 }

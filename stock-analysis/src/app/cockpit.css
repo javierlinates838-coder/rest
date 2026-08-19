@@ -70,8 +70,8 @@
   margin-left: -7px;
   border-radius: 50%;
   background: #fff;
-  border: 2px solid #2dd4bf;
-  box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+  border: 2px solid #ec4899;
+  box-shadow: 0 0 12px rgba(244, 114, 182, 0.55);
 }
 
 .tape-range-fill {
@@ -107,7 +107,7 @@
 
 .cockpit {
   position: relative;
-  border-top: 1px solid rgba(62, 232, 211, 0.12);
+  border-top: 1px solid rgba(244, 114, 182, 0.12);
   overflow: hidden;
   background: #06080c;
 }
@@ -481,7 +481,7 @@
 .cockpit-pillar-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #0f766e, #2dd4bf);
+  background: linear-gradient(90deg, #0f766e, #ec4899);
 }
 
 .cockpit-pillar-card--bear .cockpit-pillar-bar-fill {
@@ -650,7 +650,7 @@
   margin-top: 0.65rem;
   padding: 0.75rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(45, 212, 191, 0.15);
+  border: 1px solid rgba(244, 114, 182, 0.15);
   background: linear-gradient(135deg, rgba(13, 148, 136, 0.08) 0%, rgba(9, 11, 15, 0.9) 100%);
 }
 
@@ -659,7 +659,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #2dd4bf;
+  color: #ec4899;
   margin: 0 0 0.35rem;
 }
 

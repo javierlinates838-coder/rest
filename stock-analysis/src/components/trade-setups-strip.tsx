@@ -34,7 +34,7 @@ export function TradeSetupsStrip() {
             </Link>
             <Link
               href="/compare"
-              className="pressable px-5 py-2.5 rounded-xl text-[13px] font-medium border border-zinc-700 text-zinc-400 hover:text-teal-200 hover:border-teal-500/30"
+              className="pressable px-5 py-2.5 rounded-xl text-[13px] font-medium border border-zinc-700 text-zinc-400 hover:text-pink-200 hover:border-pink-500/30"
             >
               {TERMS.twinLens}
             </Link>

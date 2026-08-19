@@ -66,7 +66,7 @@ export function ActionBrief({
       <div className="brief-terminal-header">
         <span className="brief-terminal-dot" aria-hidden />
         <span>Trade setup</span>
-        <span className="ml-auto font-mono text-teal-400/80">{symbol}</span>
+        <span className="ml-auto font-mono text-pink-400/80">{symbol}</span>
       </div>
       {lowIntegrity && (
         <p className="px-4 pt-3 text-[11px] text-amber-200/90 border-b border-amber-500/15 bg-amber-500/5">
@@ -80,7 +80,7 @@ export function ActionBrief({
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
               {smart.label}
             </h2>
-            <p className="text-[13px] text-zinc-400 max-w-xl leading-relaxed border-l-2 border-teal-500/30 pl-3">
+            <p className="text-[13px] text-zinc-400 max-w-xl leading-relaxed border-l-2 border-pink-500/30 pl-3">
               {action}
             </p>
           </div>

@@ -33,7 +33,7 @@ export function OnboardingModal() {
         <div className="flex items-center gap-3 mb-4">
           <BrandLogo size={44} />
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-teal-400">{BRAND.terminal}</div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-pink-400">{BRAND.terminal}</div>
             <h2 id="onboard-title" className="text-xl font-bold text-white tracking-tight font-display">
               {BRAND.name}
             </h2>
@@ -53,7 +53,7 @@ export function OnboardingModal() {
         <button
           type="button"
           onClick={dismiss}
-          className="w-full px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition-colors"
+          className="w-full px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-sm font-semibold transition-colors"
         >
           Continue
         </button>

@@ -196,7 +196,7 @@ export default function WatchlistPage() {
             <span className="text-zinc-400">Tracked <strong className="text-white">{digest.summary.tracked}</strong></span>
             <span className="text-emerald-400">Bullish {digest.summary.bullish}</span>
             <span className="text-red-400">Bearish {digest.summary.bearish}</span>
-            <span className="text-teal-400">Avg Edge {digest.summary.avgEdge}</span>
+            <span className="text-pink-400">Avg Edge {digest.summary.avgEdge}</span>
             {digest.summary.topPick && (
               <span className="text-amber-300">Top: {digest.summary.topPick}</span>
             )}
@@ -206,7 +206,7 @@ export default function WatchlistPage() {
               <Link
                 key={r.symbol}
                 href={`/stock/${r.symbol}`}
-                className="px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/[0.06] text-[11px] font-mono hover:border-teal-500/30"
+                className="px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-white/[0.06] text-[11px] font-mono hover:border-pink-500/30"
               >
                 {r.symbol} · {r.edgeScore} · {r.signal}
               </Link>
@@ -225,11 +225,11 @@ export default function WatchlistPage() {
             value={newSymbol}
             onChange={(e) => setNewSymbol(e.target.value)}
             placeholder="Add symbol..."
-            className="px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:border-teal-500"
+            className="px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-white placeholder:text-zinc-500 focus:outline-none focus:border-pink-500"
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-teal-600 rounded-lg text-white font-medium hover:bg-teal-500 transition-colors"
+            className="px-4 py-2 bg-pink-600 rounded-lg text-white font-medium hover:bg-pink-500 transition-colors"
           >
             Add
           </button>

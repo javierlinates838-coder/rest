@@ -25,6 +25,37 @@ function getKey(): string {
   return process.env.NEWS_API_KEY || "";
 }
 
+export async function newsApiFetchBusinessHeadlines(): Promise<NewsApiArticle[]> {
+  const key = getKey();
+  if (!key) return [];
+
+  try {
+    const params = new URLSearchParams({
+      category: "business",
+      language: "en",
+      pageSize: "20",
+      country: "us",
+      apiKey: key,
+    });
+
+    const res = await fetch(`${NEWS_API_BASE}/top-headlines?${params}`, {
+      next: { revalidate: 300 },
+    });
+
+    const data = (await res.json()) as NewsApiResponse;
+
+    if (data.status !== "ok" || !Array.isArray(data.articles)) {
+      if (data.message) console.warn("NewsAPI headlines:", data.message);
+      return [];
+    }
+
+    return data.articles.filter((a) => a.title && a.title !== "[Removed]");
+  } catch (e) {
+    console.warn("NewsAPI headlines fetch failed:", e);
+    return [];
+  }
+}
+
 export async function newsApiFetchForSymbol(
   symbol: string,
   companyName?: string

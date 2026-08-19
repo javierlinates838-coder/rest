@@ -185,7 +185,7 @@ export default function ScreenerPageClient() {
       />
 
       {sector !== "all" && (
-        <div className="glass-card rounded-xl px-4 py-2.5 mb-4 border border-teal-500/20 text-sm text-teal-100/90 flex flex-wrap items-center justify-between gap-2">
+        <div className="glass-card rounded-xl px-4 py-2.5 mb-4 border border-pink-500/20 text-sm text-teal-100/90 flex flex-wrap items-center justify-between gap-2">
           <span>
             Sector: <strong className="text-white">{sector}</strong>
             {bias !== "any" && (
@@ -219,7 +219,7 @@ export default function ScreenerPageClient() {
               type="button"
               onClick={() => setBiasAndUrl(id)}
               className={`px-4 py-2 text-[12px] font-medium ${
-                bias === id ? "bg-teal-600/30 text-teal-200" : "text-zinc-400 hover:bg-zinc-800/50"
+                bias === id ? "bg-pink-600/30 text-pink-200" : "text-zinc-400 hover:bg-zinc-800/50"
               }`}
             >
               {label}
@@ -234,7 +234,7 @@ export default function ScreenerPageClient() {
             max={80}
             value={minScore}
             onChange={(e) => setMinScore(Number(e.target.value))}
-            className="w-24 accent-teal-500"
+            className="w-24 accent-pink-500"
           />
           <span className="text-white font-medium tabular-nums">{minScore === 0 ? "Any" : minScore}</span>
         </label>
@@ -267,7 +267,7 @@ export default function ScreenerPageClient() {
               onClick={() => set(!on)}
               className={`px-3 py-2 rounded-xl text-[11px] font-medium border transition-colors ${
                 on
-                  ? "bg-teal-600/25 border-teal-500/40 text-teal-200"
+                  ? "bg-pink-600/25 border-pink-500/40 text-pink-200"
                   : "border-zinc-800 text-zinc-500 hover:text-zinc-300"
               }`}
             >
@@ -293,7 +293,7 @@ export default function ScreenerPageClient() {
           type="button"
           onClick={() => void load()}
           disabled={loading}
-          className="px-4 py-2 rounded-xl bg-teal-600/80 text-white text-[12px] font-medium hover:bg-teal-500 disabled:opacity-50"
+          className="px-4 py-2 rounded-xl bg-pink-600/80 text-white text-[12px] font-medium hover:bg-pink-500 disabled:opacity-50"
         >
           {loading ? "Scanning…" : "Refresh"}
         </button>
@@ -409,7 +409,7 @@ export default function ScreenerPageClient() {
                   <td className="px-5 py-3.5">
                     <div className="font-bold text-white">{row.symbol}</div>
                     <div className="text-[11px] text-zinc-500 truncate max-w-[140px]">{row.name}</div>
-                    <div className="text-[10px] text-teal-500/80 mt-0.5 font-medium">Open setup →</div>
+                    <div className="text-[10px] text-pink-500/80 mt-0.5 font-medium">Open setup →</div>
                   </td>
                   <td className="text-right px-4 py-3.5 text-white tabular-nums">{formatCurrency(row.price)}</td>
                   <td
