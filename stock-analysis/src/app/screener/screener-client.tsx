@@ -185,7 +185,7 @@ export default function ScreenerPageClient() {
       />
 
       {sector !== "all" && (
-        <div className="glass-card rounded-xl px-4 py-2.5 mb-4 border border-pink-500/20 text-sm text-teal-100/90 flex flex-wrap items-center justify-between gap-2">
+        <div className="glass-card rounded-xl px-4 py-2.5 mb-4 border border-pink-500/20 text-sm text-pink-100/90 flex flex-wrap items-center justify-between gap-2">
           <span>
             Sector: <strong className="text-white">{sector}</strong>
             {bias !== "any" && (

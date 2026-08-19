@@ -47,7 +47,7 @@ export function OnboardingModal() {
             Read the <strong className="text-zinc-200">{TERMS.edgeIndex}</strong> before you size a position.
           </li>
           <li>
-            Use <strong className="text-zinc-200">{TERMS.alphaForge}</strong> to filter ideas; save names in {TERMS.pulseWatch}.
+            Use <strong className="text-zinc-200">{TERMS.news}</strong> to read headlines; save names in {TERMS.pulseWatch}.
           </li>
         </ul>
         <button

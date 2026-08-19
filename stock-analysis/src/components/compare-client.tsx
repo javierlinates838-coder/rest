@@ -175,7 +175,7 @@ export function CompareClient() {
       </form>
 
       {bestEdge && bestEdge.confidence >= 40 && (
-        <div className="glass-card rounded-xl px-4 py-3 mb-6 border border-pink-500/25 bg-pink-500/5 text-sm text-teal-100/90">
+        <div className="glass-card rounded-xl px-4 py-3 mb-6 border border-pink-500/25 bg-pink-500/5 text-sm text-pink-100/90">
           Strongest read in this set:{" "}
           <button
             type="button"
@@ -191,8 +191,8 @@ export function CompareClient() {
       {symbols.length === 0 ? (
         <div className="glass-card rounded-2xl p-10 text-center text-zinc-500 text-sm space-y-4">
           <p>Add symbols from a stock page (compare button) or type tickers above.</p>
-          <Link href="/screener" className="text-pink-400 hover:text-pink-300 text-[13px] font-medium">
-            Open Alpha Forge for fresh long/short setups →
+          <Link href="/news" className="text-pink-400 hover:text-pink-300 text-[13px] font-medium">
+            Open News for headlines and ticker feeds →
           </Link>
         </div>
       ) : (

@@ -255,7 +255,7 @@ export default function DashboardPage() {
             <button
               key={symbol}
               onClick={() => router.push(`/stock/${symbol}`)}
-              className="chip-press px-4 py-1.5 text-[12px] font-medium bg-slate-900/50 border border-slate-700/50 rounded-full text-slate-400 hover:text-teal-100 hover:border-pink-500/40 hover:bg-pink-500/10"
+              className="chip-press px-4 py-1.5 text-[12px] font-medium bg-slate-900/50 border border-slate-700/50 rounded-full text-slate-400 hover:text-pink-100 hover:border-pink-500/40 hover:bg-pink-500/10"
             >
               {symbol}
             </button>
@@ -333,7 +333,7 @@ export default function DashboardPage() {
           />
           <div className="indices-scroll mb-10">
             {indices.length === 0 ? (
-              <p className="text-sm text-zinc-500 px-2 py-4">Benchmark tape unavailable — retry above or open Alpha Forge for liquid names.</p>
+              <p className="text-sm text-zinc-500 px-2 py-4">Benchmark tape unavailable — retry above or open News for market headlines.</p>
             ) : null}
             {indices.map((index, i) => (
               <div

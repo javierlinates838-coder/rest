@@ -34,8 +34,8 @@ export function CommandStatusBar({ indicesCount = 0, trendingCount = 0, loading 
           </span>
         </div>
         <div className="flex-1 hidden lg:block" />
-        <Link href="/screener" className="command-status-cta pressable">
-          {TERMS.alphaForge}
+        <Link href="/news" className="command-status-cta pressable">
+          {TERMS.news}
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>

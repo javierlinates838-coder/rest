@@ -177,6 +177,10 @@ body {
   padding: 0.35rem 0.5rem 0.5rem;
 }
 
+.mobile-bottom-nav-inner--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .mobile-tab {
   display: flex;
   flex-direction: column;

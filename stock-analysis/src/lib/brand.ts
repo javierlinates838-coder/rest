@@ -16,17 +16,15 @@ export const BRAND = {
 /** User-facing nav labels (routes unchanged) */
 export const NAV = [
   { href: "/", label: "Pulse Hub", match: (p: string) => p === "/" },
-  { href: "/news", label: "Signal Wire", match: (p: string) => p.startsWith("/news") },
-  { href: "/screener", label: "Alpha Forge", match: (p: string) => p.startsWith("/screener") },
+  { href: "/news", label: "News", match: (p: string) => p.startsWith("/news") },
   { href: "/compare", label: "Twin Lens", match: (p: string) => p.startsWith("/compare") },
   { href: "/watchlist", label: "Pulse Watch", match: (p: string) => p.startsWith("/watchlist") },
 ] as const;
 
 export const MOBILE_NAV = [
   { href: "/", label: "Hub", match: (p: string) => p === "/" },
-  { href: "/news", label: "Wire", match: (p: string) => p.startsWith("/news") },
+  { href: "/news", label: "News", match: (p: string) => p.startsWith("/news") },
   { href: "/watchlist", label: "Watch", match: (p: string) => p.startsWith("/watchlist") },
-  { href: "/screener", label: "Forge", match: (p: string) => p.startsWith("/screener") },
 ] as const;
 
 /** Product terms — short labels, no hype */
@@ -41,7 +39,8 @@ export const TERMS = {
   twinLens: "Twin Lens",
   pulseWatch: "Pulse Watch",
   theLedger: "The Ledger",
-  signalWire: "Signal Wire",
+  signalWire: "News",
+  news: "News",
   pulsePrime: "Pulse Prime",
   pulseLifetime: "Pulse Prime Lifetime",
   pulseHub: "Pulse Hub",
@@ -55,8 +54,8 @@ export const HERO = {
   titleAccent: "Read the setup.",
   titleTail: "",
   subtitleDesktop:
-    "Screen by bias and risk, compare two names side by side, and pull entry, stop, and target on any ticker.",
-  subtitleMobile: "Screen · Compare · Research",
+    "Check the headlines, compare two names side by side, and pull entry, stop, and target on any ticker.",
+  subtitleMobile: "News · Compare · Research",
 } as const;
 
 export const FOOTER = {

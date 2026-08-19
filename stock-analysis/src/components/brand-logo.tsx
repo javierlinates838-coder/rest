@@ -40,7 +40,7 @@ export function BrandWordmark({ showPrime = false }: { showPrime?: boolean }) {
         StockPulse
         {showPrime && <span className="nav-pro-pill">PRIME</span>}
       </span>
-      <span className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-teal-400/85 font-mono">
+      <span className="block text-[10px] font-semibold tracking-[0.18em] uppercase text-pink-400/85 font-mono">
         Pulse Terminal
       </span>
     </div>

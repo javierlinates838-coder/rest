@@ -6,7 +6,7 @@ export default function NewsPage() {
     <Suspense
       fallback={
         <div className="page-shell page-shell-wide p-8 text-sm text-zinc-500">
-          Loading Signal Wire…
+          Loading News…
         </div>
       }
     >

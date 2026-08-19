@@ -142,8 +142,8 @@ export function NewsClient() {
   return (
     <div className="page-shell page-shell-wide">
       <ProSectionHeader
-        title={TERMS.signalWire}
-        subtitle="Business headlines and ticker-specific feeds. Search a symbol, filter by tone, scan the wire."
+        title={TERMS.news}
+        subtitle="Business headlines and ticker feeds. Search a symbol, filter by tone, see what's up."
         badge="NEWS"
         action={
           !isMarket ? (
@@ -238,7 +238,7 @@ export function NewsClient() {
           ) : error ? (
             <div className="glass-card rounded-2xl p-8 text-center border border-red-500/20">
               <p className="text-red-400 text-sm mb-3">{error}</p>
-              <button type="button" onClick={() => void loadNews(symbol, companyName)} className="btn-secondary pressable text-sm">
+              <button type="button" onClick={() => void loadNews(symbol, companyName)} className="command-status-cta pressable text-sm">
                 Retry
               </button>
             </div>
