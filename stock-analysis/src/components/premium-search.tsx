@@ -20,10 +20,6 @@ interface PremiumSearchProps {
   onOpenResults: () => void;
   quickPicks: string[];
   inputRef?: React.RefObject<HTMLInputElement | null>;
-  /** When set, symbol picks navigate here instead of the stock page */
-  onSymbolPick?: (symbol: string) => void;
-  placeholder?: string;
-  submitLabel?: string;
 }
 
 export function PremiumSearch({
@@ -36,9 +32,6 @@ export function PremiumSearch({
   onOpenResults,
   quickPicks,
   inputRef: externalInputRef,
-  onSymbolPick,
-  placeholder = "Pulse command: ticker or name…",
-  submitLabel,
 }: PremiumSearchProps) {
   const router = useRouter();
   const mobileInputRef = useRef<HTMLInputElement>(null);
@@ -47,10 +40,6 @@ export function PremiumSearch({
 
   const goToSymbol = (symbol: string) => {
     onCloseResults();
-    if (onSymbolPick) {
-      onSymbolPick(symbol.toUpperCase());
-      return;
-    }
     router.push(`/stock/${symbol.toUpperCase()}`);
   };
 
@@ -92,7 +81,7 @@ export function PremiumSearch({
               value={searchQuery}
               onChange={(e) => onQueryChange(e.target.value)}
               onFocus={onOpenResults}
-              placeholder={placeholder}
+              placeholder="Pulse command: ticker or name…"
               className="flex-1 min-w-0 bg-transparent py-3 text-white placeholder:text-zinc-600 focus:outline-none text-[15px] font-medium tracking-tight font-mono"
             />
             <span className="command-search-kbd hidden md:inline shrink-0">↵</span>
@@ -100,7 +89,7 @@ export function PremiumSearch({
               type="submit"
               className="btn-primary pressable shrink-0 px-5 py-2.5 rounded-xl text-[12px] font-bold tracking-wide mr-1"
             >
-              {submitLabel ?? TERMS.pulseScan}
+              {TERMS.pulseScan}
             </button>
           </div>
         </form>
@@ -132,7 +121,7 @@ export function PremiumSearch({
                 value={searchQuery}
                 onChange={(e) => onQueryChange(e.target.value)}
                 onFocus={onOpenResults}
-                placeholder={placeholder.includes("ticker") ? "Ticker or company" : placeholder}
+                placeholder="Ticker or company"
                 className="flex-1 min-w-0 bg-transparent py-3.5 text-[17px] font-medium text-white placeholder:text-zinc-600 focus:outline-none"
               />
               {searchQuery.length > 0 && (
@@ -152,7 +141,7 @@ export function PremiumSearch({
               type="submit"
               className="btn-primary pressable mt-3 w-full flex items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-semibold active:scale-[0.98] transition-transform"
             >
-              <span>{submitLabel ?? TERMS.pulseScanVerb}</span>
+              <span>{TERMS.pulseScanVerb}</span>
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

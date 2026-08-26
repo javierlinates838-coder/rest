@@ -6,7 +6,7 @@ export const SECTOR_DEFINITIONS = [
     id: "technology",
     label: "Technology",
     etf: "XLK",
-    color: "#2dd4bf",
+    color: "#ec4899",
     aliases: ["technology", "information technology", "tech", "software"],
   },
   {

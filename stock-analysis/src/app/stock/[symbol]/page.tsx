@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, startTransition, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ClientOnly } from "@/components/client-only";
 import { useRouter } from "next/navigation";
@@ -1575,8 +1576,16 @@ export default function StockPage() {
             {/* Filters */}
             <div className="flex justify-between items-center flex-wrap gap-3">
               <NewsFilters activeFilter={newsFilter} onFilter={setNewsFilter} counts={counts} />
-              <div className="text-[10px] text-zinc-500 tracking-wide">
-                Showing {filteredNews.length} of {newsItems.length} articles
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] text-zinc-500 tracking-wide">
+                  Showing {filteredNews.length} of {newsItems.length} articles
+                </span>
+                <Link
+                  href={`/news?symbol=${quote.symbol}`}
+                  className="text-[11px] font-medium text-pink-400 hover:text-pink-300 pressable"
+                >
+                  Open in News →
+                </Link>
               </div>
             </div>
 

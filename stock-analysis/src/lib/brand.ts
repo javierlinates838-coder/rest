@@ -7,10 +7,10 @@ export const BRAND = {
   name: "StockPulse",
   terminal: "Pulse Terminal",
   tagline: "Research on one screen",
-  shortTag: "Live · Research · Charts",
+  shortTag: "Live · News · Charts",
   metaTitle: "StockPulse — Pulse Terminal",
   metaDescription:
-    "Live quotes, conviction scores, screeners, and research briefs on every ticker. Built for people who read charts before they click buy.",
+    "Live quotes, market news, conviction scores, and research briefs on every ticker. Built for people who read charts before they click buy.",
 } as const;
 
 /** User-facing nav labels (routes unchanged) */
@@ -35,7 +35,7 @@ export const TERMS = {
   edgeShort: "Pulse Edge",
   smartScore: "Conviction Score",
   meridianBrief: "Research Brief",
-  alphaForge: "Alpha Forge",
+  alphaForge: "Stock Screener",
   twinLens: "Twin Lens",
   pulseWatch: "Pulse Watch",
   theLedger: "The Ledger",

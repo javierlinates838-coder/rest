@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { PremiumSearch } from "@/components/premium-search";
 import { NewsFeedPanel } from "@/components/news-feed-panel";
 import { ProSectionHeader } from "@/components/pro-section-header";
 import { TERMS } from "@/lib/brand";
@@ -104,11 +103,11 @@ export function NewsClient() {
   const handleTickerSearchChange = (value: string) => {
     setTickerQuery(value);
     if (searchTimeout.current) clearTimeout(searchTimeout.current);
-    if (value.length >= 1) {
+    if (value.trim().length >= 1) {
       const reqId = ++searchRequestId.current;
       searchTimeout.current = setTimeout(async () => {
         try {
-          const res = await fetch(`/api/search?q=${encodeURIComponent(value)}`);
+          const res = await fetch(`/api/search?q=${encodeURIComponent(value.trim())}`);
           const data = await res.json();
           if (reqId !== searchRequestId.current) return;
           setSearchResults(dedupeBySymbol(data.results || []));
@@ -129,10 +128,6 @@ export function NewsClient() {
     e.preventDefault();
     const sym = tickerQuery.trim().toUpperCase();
     if (!sym) return;
-    navigateSymbol(sym);
-  };
-
-  const handleSymbolPick = (sym: string) => {
     const match = searchResults.find((r) => r.symbol === sym);
     navigateSymbol(sym, match?.name);
   };
@@ -144,49 +139,86 @@ export function NewsClient() {
       <ProSectionHeader
         title={TERMS.news}
         subtitle="Business headlines and ticker feeds. Search a symbol, filter by tone, see what's up."
-        badge="NEWS"
+        badge="LIVE"
         action={
           !isMarket ? (
             <button
               type="button"
               onClick={() => navigateSymbol("MARKET")}
-              className="command-status-cta pressable text-zinc-400"
+              className="command-status-cta pressable"
             >
-              Market wire
+              Market news
             </button>
           ) : undefined
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-6 mb-8">
-        <div className="space-y-4">
-          <div ref={searchRef}>
-            <label className="block text-[10px] font-semibold tracking-wider uppercase text-zinc-500 mb-2">
-              Find ticker
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] gap-6 mb-8 items-start">
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          <div ref={searchRef} className="relative">
+            <label
+              htmlFor="ticker-search"
+              className="block text-[10px] font-semibold tracking-wider uppercase text-zinc-500 mb-2"
+            >
+              Find a ticker
             </label>
-            <PremiumSearch
-              searchQuery={tickerQuery}
-              searchResults={searchResults}
-              showResults={showResults}
-              onQueryChange={handleTickerSearchChange}
-              onSubmit={handleTickerSubmit}
-              onCloseResults={() => setShowResults(false)}
-              onOpenResults={() => tickerQuery.length > 0 && searchResults.length > 0 && setShowResults(true)}
-              onSymbolPick={handleSymbolPick}
-              quickPicks={[...HUB_QUICK_PICKS.slice(0, 8)]}
-              placeholder="Search ticker or company…"
-              submitLabel="Load feed"
-            />
+            <form onSubmit={handleTickerSubmit}>
+              <div className="flex items-center gap-2 rounded-xl border border-pink-500/20 bg-zinc-950/80 px-3 focus-within:border-pink-500/45 focus-within:ring-2 focus-within:ring-pink-500/15 transition-all">
+                <svg className="w-4 h-4 shrink-0 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  id="ticker-search"
+                  type="search"
+                  enterKeyHint="search"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={tickerQuery}
+                  onChange={(e) => handleTickerSearchChange(e.target.value)}
+                  onFocus={() => tickerQuery.length > 0 && searchResults.length > 0 && setShowResults(true)}
+                  placeholder="Ticker or company…"
+                  className="flex-1 min-w-0 bg-transparent py-3 text-[14px] font-medium text-white placeholder:text-zinc-600 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="btn-primary pressable shrink-0 my-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-bold tracking-wide"
+                >
+                  Load
+                </button>
+              </div>
+            </form>
+            {showResults && searchResults.length > 0 && (
+              <div className="absolute top-full mt-2 w-full ultra-card rounded-xl overflow-hidden z-[40] animate-fadeIn shadow-2xl">
+                {searchResults.slice(0, 8).map((r) => (
+                  <button
+                    key={r.symbol}
+                    type="button"
+                    onClick={() => navigateSymbol(r.symbol, r.name)}
+                    className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-zinc-800/50 transition-colors text-left"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[13px] font-semibold text-white">{r.symbol}</span>
+                      <span className="text-[11px] text-zinc-500 ml-2.5">{r.name}</span>
+                    </div>
+                    <span className="text-[10px] text-zinc-600 shrink-0">{r.exchange}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div>
-            <label htmlFor="headline-search" className="block text-[10px] font-semibold tracking-wider uppercase text-zinc-500 mb-2">
+            <label
+              htmlFor="headline-search"
+              className="block text-[10px] font-semibold tracking-wider uppercase text-zinc-500 mb-2"
+            >
               Filter headlines
             </label>
             <div className="relative">
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400/80">
+              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M6 9h12M9 14h6M11 19h2" />
                 </svg>
               </div>
               <input
@@ -195,7 +227,7 @@ export function NewsClient() {
                 value={headlineQuery}
                 onChange={(e) => setHeadlineQuery(e.target.value)}
                 placeholder="Keywords in title or summary…"
-                className="w-full rounded-xl border border-white/[0.08] bg-zinc-950/70 py-3 pl-10 pr-4 text-[14px] text-white placeholder:text-zinc-600 focus:outline-none focus:border-pink-500/40 focus:ring-2 focus:ring-pink-500/15"
+                className="w-full rounded-xl border border-white/[0.08] bg-zinc-950/70 py-3 pl-10 pr-4 text-[14px] text-white placeholder:text-zinc-600 focus:outline-none focus:border-pink-500/40 focus:ring-2 focus:ring-pink-500/15 transition-all"
               />
             </div>
           </div>
@@ -206,16 +238,16 @@ export function NewsClient() {
               <button
                 type="button"
                 onClick={() => navigateSymbol("MARKET")}
-                className={`quick-pick-chip ${isMarket ? "ring-1 ring-pink-500/40" : ""}`}
+                className={`quick-pick-chip ${isMarket ? "ring-1 ring-pink-500/50 text-pink-200" : ""}`}
               >
                 Market
               </button>
-              {HUB_QUICK_PICKS.slice(0, 10).map((sym) => (
+              {HUB_QUICK_PICKS.slice(0, 11).map((sym) => (
                 <button
                   key={sym}
                   type="button"
                   onClick={() => navigateSymbol(sym)}
-                  className={`quick-pick-chip ${symbol === sym ? "ring-1 ring-pink-500/40" : ""}`}
+                  className={`quick-pick-chip ${symbol === sym ? "ring-1 ring-pink-500/50 text-pink-200" : ""}`}
                 >
                   {sym}
                 </button>
@@ -223,22 +255,22 @@ export function NewsClient() {
             </div>
           </div>
 
-          {sourceLabel && (
-            <p className="text-[11px] text-zinc-500 font-mono">
-              Source · {sourceLabel}
-            </p>
+          {sourceLabel && !loading && (
+            <p className="text-[11px] text-zinc-500 font-mono px-1">Source · {sourceLabel}</p>
           )}
-        </div>
+        </aside>
 
         <div className="min-w-0">
           {loading ? (
-            <div className="glass-card rounded-2xl p-12 text-center text-zinc-500 text-sm animate-pulse">
-              Loading {isMarket ? "market wire" : `${symbol} headlines`}…
-            </div>
+            <NewsFeedSkeleton label={isMarket ? "market news" : `${symbol} headlines`} />
           ) : error ? (
-            <div className="glass-card rounded-2xl p-8 text-center border border-red-500/20">
-              <p className="text-red-400 text-sm mb-3">{error}</p>
-              <button type="button" onClick={() => void loadNews(symbol, companyName)} className="command-status-cta pressable text-sm">
+            <div className="glass-card rounded-2xl p-10 text-center border border-red-500/20">
+              <p className="text-red-400 text-sm mb-4">{error}</p>
+              <button
+                type="button"
+                onClick={() => void loadNews(symbol, companyName)}
+                className="command-status-cta pressable"
+              >
                 Retry
               </button>
             </div>
@@ -255,6 +287,36 @@ export function NewsClient() {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function NewsFeedSkeleton({ label }: { label: string }) {
+  return (
+    <div className="space-y-5" aria-label={`Loading ${label}`} role="status">
+      <div className="glass-card rounded-2xl p-6">
+        <div className="h-3 w-24 rounded bg-zinc-800/80 animate-pulse mb-3" />
+        <div className="h-7 w-40 rounded bg-zinc-800/80 animate-pulse mb-6" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-2">
+              <div className="h-2.5 w-20 rounded bg-zinc-800/70 animate-pulse" />
+              <div className="h-5 w-28 rounded bg-zinc-800/70 animate-pulse" />
+            </div>
+          ))}
+        </div>
+      </div>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="glass-card rounded-2xl p-5 flex gap-4">
+          <div className="w-24 h-24 rounded-xl bg-zinc-800/70 animate-pulse shrink-0" />
+          <div className="flex-1 space-y-2.5 py-1">
+            <div className="h-3 w-32 rounded bg-zinc-800/70 animate-pulse" />
+            <div className="h-4 w-full max-w-md rounded bg-zinc-800/70 animate-pulse" />
+            <div className="h-3 w-full max-w-sm rounded bg-zinc-800/60 animate-pulse" />
+          </div>
+        </div>
+      ))}
+      <span className="sr-only">Loading {label}…</span>
     </div>
   );
 }

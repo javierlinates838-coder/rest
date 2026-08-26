@@ -79,9 +79,11 @@ export function NewsFeedPanel({
         <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
           <div>
             <div className="text-[10px] text-zinc-500 font-semibold tracking-wider uppercase mb-1">
-              {symbolLabel === "MARKET" ? "Market Wire" : "Ticker Feed"}
+              {symbolLabel === "MARKET" ? "Top business stories" : "Ticker feed"}
             </div>
-            <h2 className="text-[22px] font-semibold text-white tracking-tight">{symbolLabel}</h2>
+            <h2 className="text-[22px] font-semibold text-white tracking-tight">
+              {symbolLabel === "MARKET" ? "Market News" : symbolLabel}
+            </h2>
           </div>
           {showSymbolLink && symbolLabel !== "MARKET" && (
             <Link
@@ -157,7 +159,7 @@ export function NewsFeedPanel({
           <h3 className="text-[16px] font-semibold text-white tracking-tight mb-2">No news found</h3>
           <p className="text-[12px] text-zinc-500 font-light max-w-md mx-auto leading-relaxed">
             {newsItems.length === 0
-              ? `We couldn't find recent headlines for ${symbolLabel}. Try another ticker or check back later.`
+              ? `We couldn't find recent headlines for ${symbolLabel === "MARKET" ? "the market" : symbolLabel}. Try another ticker or check back later.`
               : query
                 ? `Nothing matches “${textQuery.trim()}”. Try a shorter phrase or clear the search.`
                 : `No ${newsFilter} articles match. Try another filter.`}

@@ -17,7 +17,7 @@ const CAPABILITIES = [
     desc: "Flags when a chart or quote is simulated so you know before you trust it.",
   },
   {
-    title: "Volatility Forge",
+    title: "Trade Levels",
     desc: "Entry, stop, and target levels sized from ATR, not guesswork.",
   },
 ];
@@ -43,8 +43,8 @@ export function OnlyHereStrip() {
         ))}
       </div>
       <div className="text-center mt-8">
-        <Link href="/screener" className="btn-primary pressable inline-flex px-8 py-3 rounded-xl text-sm font-bold">
-          Open {TERMS.alphaForge}
+        <Link href="/news" className="btn-primary pressable inline-flex px-8 py-3 rounded-xl text-sm font-bold">
+          Check the news
         </Link>
       </div>
     </section>

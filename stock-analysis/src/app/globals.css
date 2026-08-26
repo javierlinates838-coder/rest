@@ -15,7 +15,7 @@
   --primary-foreground: #3d0a24;
   --secondary: #120c10;
   --accent: #ec4899;
-  --accent-warm: #f9a8d4;
+  --accent-warm: #e8a838;
   --muted: #120c10;
   --muted-foreground: #a8949e;
   --border: #2a1822;
@@ -742,7 +742,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-primary {
   background: linear-gradient(135deg, #db2777 0%, #ec4899 45%, #f9a8d4 100%);
   background-size: 200% 200%;
-  color: #042f2e;
+  color: #3d0a24;
   font-weight: 700;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
@@ -805,7 +805,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .tab-pill-active {
   background: linear-gradient(135deg, #be185d 0%, #ec4899 100%);
-  color: #042f2e !important;
+  color: #3d0a24 !important;
   font-weight: 600;
   box-shadow:
     0 4px 16px rgba(244, 114, 182, 0.35),
@@ -2273,7 +2273,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #042f2e;
+  color: #3d0a24;
   background: linear-gradient(135deg, #db2777, #f9a8d4);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 4px 16px rgba(244, 114, 182, 0.3);
@@ -2558,7 +2558,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.14em;
   padding: 0.2rem 0.45rem;
   border-radius: 4px;
-  color: #042f2e;
+  color: #451a03;
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
   margin-left: 0.35rem;
   vertical-align: middle;

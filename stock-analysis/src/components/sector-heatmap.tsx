@@ -48,7 +48,7 @@ export function SectorHeatmap({
           </p>
         </div>
         <Link href="/screener" className="sector-board-forge-link">
-          Open Alpha Forge →
+          Browse stocks by sector →
         </Link>
       </div>
 
@@ -121,7 +121,7 @@ export function SectorHeatmap({
       </div>
 
       <p className="text-[11px] text-zinc-600 mt-4 text-center sm:text-left">
-        Tap a sector to screen names in Alpha Forge · ranks reflect sector ETFs and broad sector performance, not single stocks
+        Tap a sector to see its stocks · ranks reflect sector ETFs and broad sector performance, not single stocks
       </p>
     </section>
   );

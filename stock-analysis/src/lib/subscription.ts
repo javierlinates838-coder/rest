@@ -47,7 +47,7 @@ export const PAID_FEATURES: Record<PaidFeature, { title: string; description: st
     description: "No daily cap on full symbol research",
   },
   screener_advanced: {
-    title: "Alpha Forge filters",
+    title: "Screener filters",
     description: "Sector, risk grade, and conviction thresholds",
   },
   research_export: {

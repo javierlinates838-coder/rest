@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     title: BRAND.metaTitle,
     description: BRAND.metaDescription,
   },
-  themeColor: "#080508",
   robots: { index: true, follow: true },
 };
 
@@ -56,6 +55,7 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
+  themeColor: "#080508",
 };
 
 export default function RootLayout({

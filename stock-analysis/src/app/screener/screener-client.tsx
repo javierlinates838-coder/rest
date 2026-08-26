@@ -369,7 +369,7 @@ export default function ScreenerPageClient() {
           <p>
             {biasEmpty
               ? `No ${bias === "bearish" ? "short-bias" : "long-bias"} names in the current universe.`
-              : "Alpha Forge could not load any symbols."}
+              : "The screener could not load any symbols."}
           </p>
           <button
             type="button"
