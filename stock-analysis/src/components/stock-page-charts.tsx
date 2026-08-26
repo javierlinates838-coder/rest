@@ -3,6 +3,7 @@
 import {
   Line,
   AreaChart,
+  ComposedChart,
   Area,
   BarChart,
   Bar,
@@ -147,6 +148,191 @@ export function StockPriceChart({
             SMA 50
           </span>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** Max candles rendered — beyond this, bodies become sub-pixel and unreadable. */
+const MAX_CANDLES = 120;
+
+interface CandleShapeProps {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  payload?: ChartPoint;
+}
+
+/** Custom bar shape: the ranged bar spans low→high; body drawn from open/close. */
+function CandleShape({ x = 0, y = 0, width = 0, height = 0, payload }: CandleShapeProps) {
+  if (!payload || height <= 0 || width <= 0) return <g />;
+  const { open, high, low, price: close } = payload;
+  const range = high - low;
+  if (range <= 0) {
+    const cy = y + height / 2;
+    return <line x1={x} x2={x + width} y1={cy} y2={cy} stroke={UP} strokeWidth={1.5} />;
+  }
+
+  const up = close >= open;
+  const color = up ? UP : DOWN;
+  const yFor = (v: number) => y + ((high - v) / range) * height;
+
+  const bodyTop = yFor(Math.max(open, close));
+  const bodyBottom = yFor(Math.min(open, close));
+  const bodyHeight = Math.max(bodyBottom - bodyTop, 1.25);
+  const cx = x + width / 2;
+  const bodyWidth = Math.max(width * 0.72, 2);
+
+  return (
+    <g>
+      <line x1={cx} x2={cx} y1={y} y2={y + height} stroke={color} strokeWidth={1} strokeOpacity={0.85} />
+      <rect
+        x={cx - bodyWidth / 2}
+        y={bodyTop}
+        width={bodyWidth}
+        height={bodyHeight}
+        rx={1}
+        fill={color}
+        fillOpacity={up ? 0.85 : 0.9}
+        stroke={color}
+        strokeWidth={0.5}
+      />
+    </g>
+  );
+}
+
+function CandleTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: { payload?: ChartPoint }[];
+}) {
+  const point = payload?.[0]?.payload;
+  if (!active || !point) return null;
+  const up = point.price >= point.open;
+  const changePct = point.open > 0 ? ((point.price - point.open) / point.open) * 100 : 0;
+  return (
+    <div style={TOOLTIP_STYLE}>
+      <div style={TOOLTIP_LABEL_STYLE}>{point.date}</div>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[11px]">
+        <span className="text-zinc-500">Open</span>
+        <span className="text-white text-right tabular-nums">{formatCurrency(point.open)}</span>
+        <span className="text-zinc-500">High</span>
+        <span className="text-white text-right tabular-nums">{formatCurrency(point.high)}</span>
+        <span className="text-zinc-500">Low</span>
+        <span className="text-white text-right tabular-nums">{formatCurrency(point.low)}</span>
+        <span className="text-zinc-500">Close</span>
+        <span className={`text-right tabular-nums font-semibold ${up ? "text-emerald-400" : "text-red-400"}`}>
+          {formatCurrency(point.price)}
+        </span>
+        <span className="text-zinc-500">Day</span>
+        <span className={`text-right tabular-nums ${up ? "text-emerald-400" : "text-red-400"}`}>
+          {changePct >= 0 ? "+" : ""}{changePct.toFixed(2)}%
+        </span>
+        <span className="text-zinc-500">Volume</span>
+        <span className="text-zinc-300 text-right tabular-nums">{formatLargeNumber(point.volume)}</span>
+      </div>
+    </div>
+  );
+}
+
+export function StockCandleChart({
+  symbol,
+  period,
+  data,
+}: {
+  symbol: string;
+  period: string;
+  data: ChartPoint[];
+}) {
+  const candles = data.slice(-MAX_CANDLES);
+  const truncated = data.length > MAX_CANDLES;
+  const hasSma20 = candles.some((d) => d.sma20 > 0);
+  const hasSma50 = candles.some((d) => d.sma50 > 0);
+
+  return (
+    <div>
+      <ResponsiveContainer width="100%" height={280}>
+        <ComposedChart key={`candle-${symbol}-${period}`} data={candles} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
+          <CartesianGrid strokeDasharray="3 6" stroke={GRID} vertical={false} />
+          <XAxis
+            dataKey="date"
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={(v) => String(v).slice(5)}
+            minTickGap={40}
+          />
+          <YAxis
+            tick={AXIS_TICK}
+            tickLine={false}
+            axisLine={false}
+            domain={[(min: number) => min * 0.995, (max: number) => max * 1.005]}
+            tickFormatter={(v) => `$${Number(v).toFixed(0)}`}
+            width={56}
+          />
+          <Tooltip
+            content={<CandleTooltip />}
+            cursor={{ stroke: "rgba(244, 114, 182, 0.35)", strokeWidth: 1, strokeDasharray: "3 3" }}
+          />
+          {hasSma20 && (
+            <Line
+              type="monotone"
+              dataKey="sma20"
+              stroke={PINK_SOFT}
+              strokeOpacity={0.75}
+              dot={false}
+              strokeWidth={1.25}
+              strokeDasharray="5 5"
+              name="SMA 20"
+              isAnimationActive={false}
+            />
+          )}
+          {hasSma50 && (
+            <Line
+              type="monotone"
+              dataKey="sma50"
+              stroke={GOLD}
+              strokeOpacity={0.7}
+              dot={false}
+              strokeWidth={1.25}
+              strokeDasharray="5 5"
+              name="SMA 50"
+              isAnimationActive={false}
+            />
+          )}
+          <Bar
+            dataKey={(d: ChartPoint) => [d.low, d.high]}
+            shape={<CandleShape />}
+            isAnimationActive={false}
+            name="OHLC"
+          />
+        </ComposedChart>
+      </ResponsiveContainer>
+      <div className="flex items-center justify-center gap-5 mt-1 text-[10px] font-medium text-zinc-500">
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-2 h-3 rounded-[2px]" style={{ background: UP }} />
+          Up day
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-2 h-3 rounded-[2px]" style={{ background: DOWN }} />
+          Down day
+        </span>
+        {hasSma20 && (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block w-4 h-[2px] rounded-full opacity-80" style={{ background: PINK_SOFT }} />
+            SMA 20
+          </span>
+        )}
+        {hasSma50 && (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block w-4 h-[2px] rounded-full opacity-80" style={{ background: GOLD }} />
+            SMA 50
+          </span>
+        )}
+        {truncated && <span className="text-zinc-600">Last {MAX_CANDLES} sessions</span>}
       </div>
     </div>
   );

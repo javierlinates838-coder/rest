@@ -38,7 +38,7 @@ import { useIsMobile } from "@/lib/use-is-mobile";
 import { AnalysisBlockSkeleton, StockPageSkeleton } from "@/components/stock-page-skeleton";
 import {
   AnimatedNumber, Sparkline, DayRangeSlider, MarketSession, VolumeGauge,
-  KeyEventsCard, InstitutionalCard, PriceActionCard,
+  PriceActionCard,
   QuickActions, NewsFilters, SentimentTimeline, StickyMiniHeader,
 } from "@/components/stock-detail";
 import {
@@ -49,6 +49,10 @@ import {
 
 const StockPriceChart = dynamic(
   () => import("@/components/stock-page-charts").then((m) => m.StockPriceChart),
+  { ssr: false, loading: () => <div className="h-[280px] rounded-xl bg-zinc-800/40 skeleton-shine" /> }
+);
+const StockCandleChart = dynamic(
+  () => import("@/components/stock-page-charts").then((m) => m.StockCandleChart),
   { ssr: false, loading: () => <div className="h-[280px] rounded-xl bg-zinc-800/40 skeleton-shine" /> }
 );
 const StockVolumeChart = dynamic(
@@ -102,7 +106,7 @@ interface AnalysisData {
     strongBuy: number; strongSell: number; period: string;
   }[];
   news: { title: string; sentiment: string }[];
-  dataSources?: { quotes: string; chart?: string; news: string; ai: string; tradingPlan?: string; institutional?: string; keyEvents?: string };
+  dataSources?: { quotes: string; chart?: string; news: string; ai: string; tradingPlan?: string };
   analyzedAt?: string;
   redFlags?: {
     id: string;
@@ -124,17 +128,6 @@ interface AnalysisData {
     verdict: string;
   };
   tradingPlan?: TradingPlan;
-  keyEvents?: { date: string; type: string; title: string; importance: string; description: string; daysAway: number }[];
-  institutional?: {
-    totalInstitutionalPercent: number;
-    insiderOwnershipPercent: number;
-    retailPercent: number;
-    topHolders: { name: string; sharesPercent: number; trend: string }[];
-    recentActivity: { holder: string; action: string; sharesPercent: number; date: string }[];
-    shortInterestPercent: number;
-    daysToCover: number;
-    floatPercent: number;
-  };
   priceAction?: {
     intradayMomentum: number; volumeProfile: string;
     buyPressure: number; sellPressure: number;
@@ -171,6 +164,7 @@ export default function StockPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("overview");
   const [period, setPeriod] = useState("1y");
+  const [chartStyle, setChartStyle] = useState<"area" | "candles">("area");
   const [newsItems, setNewsItems] = useState<{ id: string; title: string; source: string; publishedAt: string; sentiment: string; summary: string; image?: string; url?: string }[]>([]);
   const [newsFilter, setNewsFilter] = useState("all");
   const [livePrice, setLivePrice] = useState<{ price: number; change: number; changePercent: number } | null>(null);
@@ -186,6 +180,21 @@ export default function StockPage() {
   const showStickyHeader = useStickySentinel(heroRef, -60);
 
   const chartData = useMemo(() => buildChartSeries(history), [history]);
+
+  // Restore preferred chart style (client-only to avoid hydration mismatch)
+  useEffect(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("sp_chart_style") : null;
+    if (saved === "candles") setChartStyle("candles");
+  }, []);
+
+  const changeChartStyle = (style: "area" | "candles") => {
+    setChartStyle(style);
+    try {
+      localStorage.setItem("sp_chart_style", style);
+    } catch {
+      // storage unavailable (private mode) — preference just won't persist
+    }
+  };
 
   const goBack = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {
@@ -309,12 +318,7 @@ export default function StockPage() {
           )
             .then((withName) => {
               if (cancelled) return;
-              if (
-                withName.news?.length &&
-                (withName.source !== "generated" ||
-                  newsData.source === "generated" ||
-                  withName.news.length > (newsData.news?.length ?? 0))
-              ) {
+              if (withName.news?.length && withName.news.length > (newsData.news?.length ?? 0)) {
                 setNewsItems(withName.news);
                 setNewsSource(withName.source || null);
               }
@@ -465,8 +469,6 @@ export default function StockPage() {
   const riskScore = data?.riskScore;
   const analyzedAt = data?.analyzedAt;
   const tradingPlan = data?.tradingPlan;
-  const keyEvents = data?.keyEvents;
-  const institutional = data?.institutional;
   const priceAction = data?.priceAction;
   const researchQuality = data?.researchQuality;
 
@@ -776,16 +778,13 @@ export default function StockPage() {
         ))}
       </div>
 
-      {/* Analyst Recommendations (if available) */}
-      {activeTab === "overview" && (chartSource === "simulated" || newsSource === "generated" || (researchQuality && researchQuality.score < 55)) && (
+      {/* Data quality caveats */}
+      {activeTab === "overview" && (chartSource === "simulated" || (researchQuality && researchQuality.score < 55)) && (
         <div className="glass-card rounded-xl px-4 py-3 mb-6 border border-amber-500/20 bg-amber-500/5 text-[12px] text-amber-200/90 leading-relaxed">
           {chartSource === "simulated" && (
             <span>Technical signals use estimated price history — not valid for trading decisions until live chart data is available. </span>
           )}
-          {newsSource === "generated" && (
-            <span>Headlines are illustrative placeholders, not reported news. </span>
-          )}
-          Institutional holdings, insider activity flags, and key event dates are model estimates — verify against SEC filings and company IR calendars.
+          Some data feeds are limited right now — verify key numbers against official sources before acting.
         </div>
       )}
 
@@ -814,14 +813,8 @@ export default function StockPage() {
             />
           )}
 
-          {/* Price Action + Institutional Side by Side */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {priceAction && <PriceActionCard data={priceAction} />}
-            {institutional && <InstitutionalCard data={institutional} />}
-          </div>
-
-          {/* Key Events Calendar */}
-          {keyEvents && keyEvents.length > 0 && <KeyEventsCard events={keyEvents} />}
+          {/* Price Action (computed from real price history) */}
+          {priceAction && <PriceActionCard data={priceAction} />}
 
           {/* Price Chart */}
           <div className="glass-card rounded-xl p-6">
@@ -842,18 +835,34 @@ export default function StockPage() {
                   <p className="text-[10px] mt-1 text-amber-400/90">{chartRefreshError}</p>
                 )}
               </div>
-              <div className="flex gap-1 bg-zinc-800/50 p-1 rounded-lg">
-                {["1m", "3m", "6m", "1y", "2y", "5y"].map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => setPeriod(p)}
-                    className={`chart-period-chip px-3 py-1 text-xs rounded-md transition-colors ${
-                      period === p ? "bg-pink-600 text-white" : "text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {p.toUpperCase()}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2 justify-end">
+                <div className="flex gap-1 bg-zinc-800/50 p-1 rounded-lg">
+                  {(["area", "candles"] as const).map((style) => (
+                    <button
+                      key={style}
+                      onClick={() => changeChartStyle(style)}
+                      className={`chart-period-chip px-3 py-1 text-xs rounded-md transition-colors ${
+                        chartStyle === style ? "bg-pink-600 text-white" : "text-zinc-400 hover:text-white"
+                      }`}
+                      aria-pressed={chartStyle === style}
+                    >
+                      {style === "area" ? "Line" : "Candles"}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex gap-1 bg-zinc-800/50 p-1 rounded-lg">
+                  {["1m", "3m", "6m", "1y", "2y", "5y"].map((p) => (
+                    <button
+                      key={p}
+                      onClick={() => setPeriod(p)}
+                      className={`chart-period-chip px-3 py-1 text-xs rounded-md transition-colors ${
+                        period === p ? "bg-pink-600 text-white" : "text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {p.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             {chartData.length < 2 ? (
@@ -861,7 +870,11 @@ export default function StockPage() {
             ) : (
             <ClientOnly fallback={<div className="h-[280px] rounded-xl bg-zinc-800/40 skeleton-shine" />}>
             <div className="w-full min-h-[280px]" style={{ minWidth: 0 }}>
-              <StockPriceChart symbol={quote.symbol} period={period} data={chartData} />
+              {chartStyle === "candles" ? (
+                <StockCandleChart symbol={quote.symbol} period={period} data={chartData} />
+              ) : (
+                <StockPriceChart symbol={quote.symbol} period={period} data={chartData} />
+              )}
             </div>
             </ClientOnly>
             )}
@@ -1531,11 +1544,6 @@ export default function StockPage() {
 
         return (
           <div className="space-y-5 animate-fadeIn">
-            {newsSource === "generated" && (
-              <div className="glass-card rounded-xl px-4 py-3 border border-amber-500/20 bg-amber-500/5 text-[12px] text-amber-200/90">
-                Headlines are illustrative samples — connect live news providers for real articles.
-              </div>
-            )}
             {/* News Hero / Sentiment Summary */}
             <div className="glass-card rounded-2xl p-6 glow-border">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -1657,9 +1665,6 @@ export default function StockPage() {
                                       {item.sentiment === "positive" ? "↑ Bullish" : item.sentiment === "negative" ? "↓ Bearish" : "Neutral"}
                                     </span>
                                     <span className="text-[10px] text-zinc-600">{item.source}</span>
-                                    {(item.source === "Illustrative" || newsSource === "generated") && (
-                                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300/90 border border-amber-500/20">Sample</span>
-                                    )}
                                   </div>
                                   <span className="text-[10px] text-zinc-600 font-medium tabular-nums">{ageStr}</span>
                                 </div>

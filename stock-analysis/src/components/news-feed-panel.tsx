@@ -69,12 +69,6 @@ export function NewsFeedPanel({
 
   return (
     <div className="space-y-5 animate-fadeIn">
-      {newsSource === "generated" && (
-        <div className="glass-card rounded-xl px-4 py-3 border border-amber-500/20 bg-amber-500/5 text-[12px] text-amber-200/90">
-          Headlines are illustrative samples — connect live news providers for real articles.
-        </div>
-      )}
-
       <div className="glass-card rounded-2xl p-6 glow-border">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
           <div>
@@ -250,11 +244,6 @@ export function NewsFeedPanel({
                                     : "Neutral"}
                               </span>
                               <span className="text-[10px] text-zinc-600">{item.source}</span>
-                              {(item.source === "Illustrative" || newsSource === "generated") && (
-                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300/90 border border-amber-500/20">
-                                  Sample
-                                </span>
-                              )}
                             </div>
                             <span className="text-[10px] text-zinc-600 font-medium tabular-nums">{ageStr}</span>
                           </div>

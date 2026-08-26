@@ -3,7 +3,7 @@ import { fetchStockQuote, fetchHistoricalWithSource, fetchCompetitors } from "@/
 import { computeAllIndicators, generateSignal } from "@/lib/technical-analysis";
 import { generateAIAnalysis } from "@/services/ai-analysis";
 import { detectRedFlags, calculateRiskScore } from "@/lib/red-flags";
-import { generateTradingPlan, generateKeyEvents, generateInstitutionalOwnership, generatePriceAction } from "@/lib/trading-plan";
+import { generateTradingPlan, generatePriceAction } from "@/lib/trading-plan";
 import { finnhubFetchRecommendations, finnhubFetchSentiment } from "@/services/finnhub-api";
 import { fetchStockNewsForAI, newsProviderLabel } from "@/services/stock-news";
 import { normalizeAnalysisPayload } from "@/lib/normalize-analysis";
@@ -135,8 +135,6 @@ export async function GET(request: NextRequest) {
       industry: quote.industry,
       changePercent: quote.changePercent,
     });
-    const keyEvents = generateKeyEvents(upperSymbol, quote.sector, quote.name);
-    const institutional = generateInstitutionalOwnership(upperSymbol, quote.marketCap);
     const priceAction = generatePriceAction(priceHistory, indicators);
 
     const payload = normalizeAnalysisPayload({
@@ -148,8 +146,6 @@ export async function GET(request: NextRequest) {
       redFlags,
       riskScore,
       tradingPlan,
-      keyEvents,
-      institutional,
       priceAction,
       history,
       news: newsForAI,
@@ -173,8 +169,6 @@ export async function GET(request: NextRequest) {
             ? "OpenAI GPT-4o-mini"
             : "Built-in rules engine",
         tradingPlan: "ATR & support/resistance model",
-        institutional: "Estimated — not SEC 13F data",
-        keyEvents: "Estimated calendar — verify dates",
       },
     });
 

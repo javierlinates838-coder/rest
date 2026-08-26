@@ -14,7 +14,7 @@ export interface StockNewsItem {
   relevance: number;
 }
 
-export type StockNewsSource = "finnhub" | "newsapi" | "generated";
+export type StockNewsSource = "finnhub" | "newsapi" | "none";
 
 function finnhubToItem(item: FinnhubNews, index: number): StockNewsItem {
   return {
@@ -68,30 +68,6 @@ function mergeNewsItems(lists: StockNewsItem[][]): StockNewsItem[] {
   );
 }
 
-function generateFallback(symbol: string): StockNewsItem[] {
-  const templates = [
-    { title: `${symbol} — illustrative earnings beat scenario`, source: "Illustrative", sentiment: "positive" as const, summary: `Sample headline for ${symbol} when live news APIs are unavailable.` },
-    { title: `${symbol} — illustrative institutional interest`, source: "Illustrative", sentiment: "positive" as const, summary: `Demo content only; connect news APIs for real articles.` },
-    { title: `${symbol} — illustrative regulatory risk scenario`, source: "Illustrative", sentiment: "negative" as const, summary: `Placeholder narrative for ${symbol}, not a reported story.` },
-    { title: `${symbol} — illustrative valuation debate`, source: "Illustrative", sentiment: "neutral" as const, summary: `Example neutral tone headline for ${symbol}.` },
-    { title: `${symbol} — illustrative partnership scenario`, source: "Illustrative", sentiment: "positive" as const, summary: `Demo positive catalyst copy for ${symbol}.` },
-    { title: `${symbol} — illustrative macro positioning`, source: "Illustrative", sentiment: "neutral" as const, summary: `Sample macro-context headline for ${symbol}.` },
-  ];
-
-  const now = Date.now();
-  return templates.map((t, i) => ({
-    id: `gen-${symbol}-${i}`,
-    title: t.title,
-    source: t.source,
-    url: "#",
-    image: "",
-    publishedAt: new Date(now - i * 3600000 * (i + 1)).toISOString(),
-    sentiment: t.sentiment,
-    summary: t.summary,
-    relevance: Math.round(95 - i * 5),
-  }));
-}
-
 /** Business headlines when no ticker is selected */
 export async function fetchMarketNews(): Promise<{
   news: StockNewsItem[];
@@ -111,20 +87,15 @@ export async function fetchMarketNews(): Promise<{
     };
   }
 
-  const fallback = generateFallback("MARKET").map((item) => ({
-    ...item,
-    title: item.title.replace("MARKET —", "Markets —"),
-  }));
-
   return {
-    news: fallback,
-    sources: ["generated"],
-    source: "generated",
+    news: [],
+    sources: [],
+    source: "none",
     sentimentBreakdown: null,
   };
 }
 
-/** Stack Finnhub + NewsAPI.org in parallel; generated only when both are empty */
+/** Stack Finnhub + NewsAPI.org in parallel; empty (never fabricated) when both fail */
 export async function fetchStockNews(
   symbol: string,
   companyName?: string
@@ -165,9 +136,9 @@ export async function fetchStockNews(
   }
 
   return {
-    news: generateFallback(upper),
-    sources: ["generated"],
-    source: "generated",
+    news: [],
+    sources: [],
+    source: "none",
     sentimentBreakdown: null,
   };
 }
@@ -201,7 +172,7 @@ export function newsProviderLabel(source: string, sources?: StockNewsSource[]): 
     .filter(Boolean);
 
   if (labels.length > 0) return `${labels.join(" + ")} Live`;
-  return "Generated";
+  return "No live feed";
 }
 
 /** Headlines for AI — merged from every live provider */

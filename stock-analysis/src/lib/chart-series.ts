@@ -4,11 +4,14 @@ export type ChartPoint = {
   volume: number;
   sma20: number;
   sma50: number;
+  open: number;
+  high: number;
+  low: number;
 };
 
 /** O(n) rolling SMA — safe to call on every history update. */
 export function buildChartSeries(
-  history: { date: string; close: number; volume: number }[]
+  history: { date: string; close: number; volume: number; open?: number; high?: number; low?: number }[]
 ): ChartPoint[] {
   if (history.length === 0) return [];
 
@@ -18,6 +21,9 @@ export function buildChartSeries(
     volume: h.volume,
     sma20: 0,
     sma50: 0,
+    open: h.open ?? h.close,
+    high: h.high ?? Math.max(h.open ?? h.close, h.close),
+    low: h.low ?? Math.min(h.open ?? h.close, h.close),
   }));
 
   let sum20 = 0;

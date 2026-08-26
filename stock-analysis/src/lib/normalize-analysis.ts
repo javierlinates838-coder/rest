@@ -74,29 +74,6 @@ function normalizeTradingPlan(raw: unknown, price: number) {
   };
 }
 
-function normalizeInstitutional(raw: unknown) {
-  const d = (raw && typeof raw === "object" ? raw : {}) as LooseRecord;
-  return {
-    totalInstitutionalPercent: num(d.totalInstitutionalPercent, 60),
-    insiderOwnershipPercent: num(d.insiderOwnershipPercent, 5),
-    retailPercent: num(d.retailPercent, 35),
-    topHolders: arr<LooseRecord>(d.topHolders).map((h) => ({
-      name: str(h.name, "Institution"),
-      sharesPercent: num(h.sharesPercent),
-      trend: str(h.trend, "stable"),
-    })),
-    recentActivity: arr<LooseRecord>(d.recentActivity).map((a) => ({
-      holder: str(a.holder, "Fund"),
-      action: str(a.action, "bought"),
-      sharesPercent: num(a.sharesPercent),
-      date: str(a.date, new Date().toISOString().split("T")[0]),
-    })),
-    shortInterestPercent: num(d.shortInterestPercent),
-    daysToCover: num(d.daysToCover, 2),
-    floatPercent: num(d.floatPercent, 90),
-  };
-}
-
 function normalizePriceAction(raw: unknown) {
   const d = (raw && typeof raw === "object" ? raw : {}) as LooseRecord;
   return {
@@ -108,17 +85,6 @@ function normalizePriceAction(raw: unknown) {
     trendStrength: str(d.trendStrength, "moderate"),
     marketStructure: str(d.marketStructure, "ranging"),
   };
-}
-
-function normalizeKeyEvents(raw: unknown) {
-  return arr<LooseRecord>(raw).map((e) => ({
-    date: str(e.date, new Date().toISOString().split("T")[0]),
-    type: str(e.type, "economic"),
-    title: str(e.title, "Market event"),
-    importance: ["high", "medium", "low"].includes(str(e.importance)) ? str(e.importance) : "medium",
-    description: str(e.description, ""),
-    daysAway: num(e.daysAway),
-  }));
 }
 
 function normalizeRiskScore(raw: unknown) {
@@ -375,8 +341,7 @@ export function normalizeAnalysisPayload(raw: any): any {
     history: arr(raw.history),
     analystRecommendations: arr(raw.analystRecommendations),
     tradingPlan: { ...tradingPlan, timeframe: horizon.tradingTimeframe },
-    keyEvents: normalizeKeyEvents(raw.keyEvents),
-    institutional: normalizeInstitutional(raw.institutional),
+    // keyEvents/institutional intentionally omitted — synthetic data was removed
     priceAction: normalizePriceAction(raw.priceAction),
     riskScore: riskScoreNorm,
     dataSources: raw.dataSources || {},
