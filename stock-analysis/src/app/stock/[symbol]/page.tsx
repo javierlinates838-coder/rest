@@ -1491,7 +1491,7 @@ export default function StockPage() {
             rows={[{ symbol: quote.symbol, value: quote.peRatio }, ...competitors.map((c) => ({ symbol: c.symbol, value: c.peRatio }))]}
             formatValue={(v) => v.toFixed(1)}
             avgLine={competitors.reduce((s, c) => s + c.peRatio, quote.peRatio) / (competitors.length + 1)}
-            barFill="#8b5cf6"
+            barFill="#fbbf24"
           />
         </div>
       )}

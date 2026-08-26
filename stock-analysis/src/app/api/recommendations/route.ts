@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getStockRecommendations } from "@/lib/stock-recommendations";
 
 export const maxDuration = 60;
+// Scoring 28 symbols is expensive — serve a cached result for a few minutes.
+export const revalidate = 180;
 
 export async function GET() {
   try {

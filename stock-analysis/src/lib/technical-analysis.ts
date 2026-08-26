@@ -394,23 +394,30 @@ export function generateSignal(indicators: TechnicalIndicators, currentPrice: nu
   const maxScore = 12.5;
   const normalizedScore = Math.max(-1, Math.min(1, score / maxScore));
   const agreement = Math.abs(normalizedScore);
-  const confidence = Math.min(Math.round(agreement * 85 + (indicators.adx >= 22 ? 10 : 0)), 92);
+
+  // Confidence: 30 base (any read carries some information) + up to 62 from
+  // indicator agreement + small trend bonus. The old agreement*85 formula left
+  // threshold-level Buys at ~15-30 confidence, which the low-conviction gate
+  // below then demoted — so nearly every name displayed as Hold.
+  const confidence = Math.min(
+    Math.round(30 + agreement * 62 + (indicators.adx >= 22 ? 5 : 0)),
+    95
+  );
 
   let signal: string;
-  if (normalizedScore > 0.4) signal = "Strong Buy";
-  else if (normalizedScore > 0.15) signal = "Buy";
-  else if (normalizedScore > -0.15) signal = "Hold";
-  else if (normalizedScore > -0.4) signal = "Sell";
+  if (normalizedScore > 0.38) signal = "Strong Buy";
+  else if (normalizedScore > 0.12) signal = "Buy";
+  else if (normalizedScore > -0.12) signal = "Hold";
+  else if (normalizedScore > -0.38) signal = "Sell";
   else signal = "Strong Sell";
 
-  const roundedConf = Math.round(confidence);
   const isDirectional =
     signal === "Buy" || signal === "Strong Buy" || signal === "Sell" || signal === "Strong Sell";
 
-  if (isDirectional && roundedConf < 35) {
-    reasons.push(`Low conviction (${roundedConf}%) — displayed as Hold`);
-    return { signal: "Hold", confidence: roundedConf, reasons };
+  if (isDirectional && confidence < 35) {
+    reasons.push(`Low conviction (${confidence}%) — displayed as Hold`);
+    return { signal: "Hold", confidence, reasons };
   }
 
-  return { signal, confidence: roundedConf, reasons };
+  return { signal, confidence, reasons };
 }

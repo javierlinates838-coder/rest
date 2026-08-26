@@ -55,10 +55,10 @@ async function scoreSymbol(symbol: string): Promise<StockPick | null> {
 
     const reason =
       signal.includes("Buy")
-        ? `Technical ${signal} · risk grade ${risk.grade}`
+        ? `${signal} at ${confidence}% conviction · risk ${risk.grade}`
         : signal.includes("Sell")
-          ? `Caution: ${signal} · grade ${risk.grade}`
-          : `Neutral setup · grade ${risk.grade}`;
+          ? `Caution: ${signal} · risk ${risk.grade}`
+          : `Neutral setup · risk ${risk.grade}`;
 
     let category: StockPick["category"] = "quality";
     if (signal.includes("Buy") && quote.changePercent > 0) category = "momentum";

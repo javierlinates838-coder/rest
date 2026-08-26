@@ -2941,3 +2941,38 @@ h1, h2, h3, h4, h5, h6 {
 .nav-pro-pill {
   background: linear-gradient(135deg, var(--accent-warm), #d97706);
 }
+
+/* Best 3 to buy now — ranked showcase cards */
+.buy-now-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(20, 12, 17, 0.92), rgba(10, 7, 9, 0.96));
+  border: 1px solid rgba(244, 114, 182, 0.14);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.buy-now-card:hover {
+  border-color: rgba(244, 114, 182, 0.35);
+  box-shadow:
+    0 16px 40px -16px rgba(0, 0, 0, 0.8),
+    0 0 40px -12px rgba(236, 72, 153, 0.3);
+  transform: translateY(-2px);
+}
+
+.buy-now-card--first {
+  border-color: rgba(244, 114, 182, 0.32);
+  background: linear-gradient(160deg, rgba(38, 16, 27, 0.9), rgba(12, 7, 10, 0.96));
+  box-shadow:
+    0 12px 36px -14px rgba(0, 0, 0, 0.75),
+    0 0 48px -14px rgba(236, 72, 153, 0.35);
+}
+
+.buy-now-card--first::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(249, 168, 212, 0.75), transparent);
+}
